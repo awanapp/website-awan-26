@@ -1,6 +1,6 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { isPlatformServer } from '@angular/common';
 
 interface SeoConfig {
   title: string;
@@ -27,7 +27,8 @@ export class SeoService {
   constructor(
     private title: Title,
     private meta: Meta,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(DOCUMENT) private document: Document
   ) { }
 
   setSeoTitle(title: string): void {
@@ -95,12 +96,12 @@ export class SeoService {
   }
 
   private setStructuredData(structuredData: any): void {
-    if (!isPlatformServer(this.platformId)) {
+    if (isPlatformBrowser(this.platformId)) {
       // Create and inject JSON-LD script
-      const script = document.createElement('script');
+      const script = this.document.createElement('script');
       script.type = 'application/ld+json';
       script.text = JSON.stringify(structuredData);
-      document.head.appendChild(script);
+      this.document.head.appendChild(script);
     }
   }
 

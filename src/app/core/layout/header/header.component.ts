@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonService } from '../../services/common.service';
 import { LangComponent } from '../lang/lang.component';
 import { TranslateModule } from '@ngx-translate/core';
@@ -14,8 +15,11 @@ import { TranslateModule } from '@ngx-translate/core';
 export class HeaderComponent {
   isMenuOpen: boolean = false;
   currentSection:string = '';
+  isScrolled: boolean = false;
   constructor(
-    private commonService: CommonService
+    private commonService: CommonService,
+    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(DOCUMENT) private document: Document
   ) { }
   scrollToElement(elementId: string): void {
     this.commonService.scrollToElement(elementId);
@@ -25,7 +29,7 @@ export class HeaderComponent {
     // Check if we're in the browser environment
     console.log("calendly try");
     
-    if (typeof window !== 'undefined') {
+    if (isPlatformBrowser(this.platformId)) {
       const checkCalendly = () => {
         console.log("calendly try open");
         const calendly = (window as any).Calendly;
@@ -51,12 +55,18 @@ export class HeaderComponent {
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
-    const home = document.getElementById('home');
-    const about = document.getElementById('about');
-    const Products = document.getElementById("Products");
-    const Services = document.getElementById("Services");
-    const Clients = document.getElementById("Clients");
-    const Contact = document.getElementById("Contact");
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    
+    this.isScrolled = window.scrollY > 50;
+    
+    const home = this.document.getElementById('home');
+    const about = this.document.getElementById('about');
+    const Products = this.document.getElementById("Products");
+    const Services = this.document.getElementById("Services");
+    const Clients = this.document.getElementById("Clients");
+    const Contact = this.document.getElementById("Contact");
 
     let foundSection = false;
 

@@ -1,57 +1,67 @@
-<section id="home" class="relative bg-[url('/images/bg-cover.jpeg')] bg-cover bg-center bg-no-repeat">
-    <div class="absolute inset-0 bg-gray-900/75"></div>
+<section id="home" class="relative bg-[url('/images/bg-cover.jpeg')] bg-cover bg-center bg-no-repeat overflow-hidden">
+    <!-- Animated overlay gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-primary-900/80 to-gray-900/90 animate-gradient"></div>
+    
+    <!-- Floating particles -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute w-96 h-96 bg-primary-400/20 rounded-full blur-3xl -top-48 -left-48 animate-blob"></div>
+        <div class="absolute w-96 h-96 bg-grean-400/20 rounded-full blur-3xl -bottom-48 -right-48 animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute w-64 h-64 bg-primary-300/10 rounded-full blur-2xl top-1/4 right-1/4 animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+    
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 grid-pattern opacity-20"></div>
 
-    <div class="h-full lg:w-2/4 w-full text-left backdrop-blur-md bg-gray-600/50 absolute ltr:left-0 rtl:right-0"></div>
     <div class="relative container-responsive flex items-center max-h-[640px] md:min-h-min h-screen">
-        <div class="relative z-10 flex flex-col items-start sm:py-56 justify-center w-full  rounded-md">
-            <div class="max-w-lg">
-                <p class="my-4 max-w-lg text-white text-sm flex items-center gap-2">
-                    <span class="bg-green-600 w-2 h-2 inline-block"></span>
-                    <span>{{'cover.WELCOME_MESSAGE' | translate}}</span>
-                </p>
-
-                <h1 class="text-4xl font-extrabold text-white" [innerHTML]="('cover.PIONEER_COMPANY_TEXT' | translate)">
-                </h1>
-
-                <div class="mt-8 flex flex-wrap gap-8 text-left">
-                    <a href="javascript:void(0)" (click)="scrollToElement('Contact')"
-                        class="block bg-green-600 px-8 py-4 text-sm font-medium text-white shadow hover:bg-green-700 focus:outline-none focus:ring active:bg-green-500 sm:w-auto">
-                        {{ 'common.GET_CONSULTING' | translate}}
-                    </a>
-
-                    <!-- <a href="javascript:void(0)" (click)="videoOpen = true"
-                        class="flex items-center gap-2 text-sm font-medium text-white">
-                        <span class="w-14 h-14 rounded-full bg-yellow-500 text-white flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="currentColor"
-                                class="icon icon-tabler icons-tabler-filled icon-tabler-player-play">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path
-                                    d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" />
-                            </svg>
-                        </span>
-                        <span class="whitespace-nowrap underline">
-                            {{ 'common.WATCH_VIDEOS' | translate}}
-                        </span>
-                    </a> -->
-
+        <div class="relative z-10 flex flex-col items-start sm:py-56 justify-center w-full rounded-md">
+            <div class="max-w-2xl">
+                <!-- Welcome badge -->
+                <div class="mb-6 inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in-down">
+                    <span class="w-2 h-2 bg-grean-400 rounded-full animate-pulse"></span>
+                    <span class="text-white text-sm font-medium">{{'cover.WELCOME_MESSAGE' | translate}}</span>
                 </div>
 
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight animate-fade-in-up stagger-1" [innerHTML]="('cover.PIONEER_COMPANY_TEXT' | translate)">
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="mt-6 text-lg text-gray-200 max-w-xl animate-fade-in-up stagger-2">
+                    {{ 'cover.DESCRIPTION' | translate }}
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-4 text-left animate-fade-in-up stagger-3">
+                    <a href="javascript:void(0)" (click)="scrollToElement('Contact')"
+                        class="btn-green inline-flex items-center gap-2 group">
+                        <span>{{ 'common.GET_CONSULTING' | translate}}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Stats row -->
+                <div class="mt-12 flex flex-wrap gap-8 animate-fade-in-up stagger-4">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white">{{ 'stats.YEARS_EXPERIENCE.VALUE' | translate }}</div>
+                        <div class="text-sm text-gray-300">{{ 'stats.YEARS_EXPERIENCE.DESCRIPTION' | translate }}</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white">{{ 'stats.SATISFIED_CLIENTS.VALUE' | translate }}</div>
+                        <div class="text-sm text-gray-300">{{ 'stats.SATISFIED_CLIENTS.DESCRIPTION' | translate }}</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-white">{{ 'stats.IT_PROBLEMS_SOLVED.VALUE' | translate }}</div>
+                        <div class="text-sm text-gray-300">{{ 'stats.IT_PROBLEMS_SOLVED.DESCRIPTION' | translate }}</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</section>
 
-<div class="fixed inset-0 h-[100vh] w-screen z-50" *ngIf="videoOpen" (click)="videoOpen = false">
-    <div class="fixed inset-0 bg-gray-800 bg-opacity-75 transition-opacity"></div>
-    <div
-        class="absolute z-50 w-full max-w-[500px] overflow-y-auto top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]">
-        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-            <iframe class="w-full max-w-[600px] rounded-xl overflow-hidden" height="400"
-                 loading="lazy"  src="https://www.youtube.com/embed/ZrUYRGvKT2w" title="10 ساعات قران كريم جودة عالية هزاع البلوشي"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <div class="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+            <div class="w-1 h-3 bg-white/80 rounded-full mt-2 animate-pulse"></div>
         </div>
     </div>
-</div>
+</section>

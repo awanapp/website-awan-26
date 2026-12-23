@@ -1,29 +1,39 @@
-<section id="Services" class="bg-[#F4FAFD] mb-20">
-    <!-- Container -->
-    <div class="container-responsive py-16 md:py-20">
-        <div class="flex flex-col items-center mb-8">
-            <p class="mb-6 text-lg  font-bold flex items-center gap-2">
-                <span class="bg-green-600 w-2 h-2 inline-block"></span>
-                <span>{{ 'services.OUR_SERVICES' | translate}}</span>
-            </p>
-            <h2 class="text-4xl font-extrabold text-black text-center flex ltr:flex-col rtl:flex-row items-center">
+<section id="Services" class="bg-gradient-to-b from-gray-50 to-white py-20 relative overflow-hidden">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 grid-pattern opacity-30"></div>
+    
+    <div class="container-responsive relative z-10">
+        <div class="flex flex-col items-center mb-12">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-grean-50 rounded-full mb-4 animate-fade-in-down">
+                <span class="w-2 h-2 bg-grean-500 rounded-full"></span>
+                <span class="text-grean-700 font-medium text-sm">{{ 'services.OUR_SERVICES' | translate}}</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-primary-900 text-center animate-fade-in-up stagger-1">
                 <span>{{ 'services.description' | translate}}</span>
-                <span>{{ 'services.description2' | translate}}</span>
+                <span class="block mt-1">{{ 'services.description2' | translate}}</span>
             </h2>
-
         </div>
 
         <div>
-            <!-- Content -->
-            <ul class="grid gap-4 sm:grid-cols-2 ">
-                <!-- Item -->
-                <li class="rounded-md border-[1px] bg-white border-gray-300 py-12 px-8 flex w-full text-gray-500 " *ngFor="let item of services">
-                    <div class="w-10 h-10 rounded-lg flex items-center justify-center" [style]="item.bgGrediant">
-                        <img [src]="item.image" alt="about" class="h-6">
+            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <li class="group card p-6 hover-lift cursor-pointer animate-fade-in-up" 
+                    *ngFor="let item of services; let i = index"
+                    [style.animation-delay]="(i * 0.1) + 's'">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300" [style]="item.bgGrediant">
+                            <img [src]="item.image" alt="about" class="h-7 filter brightness-0 invert">
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-extrabold mb-2 text-primary-900 group-hover:text-grean-600 transition-colors">{{item.title}}</p>
+                            <p class="text-sm text-gray-600 leading-relaxed">{{item.description}} </p>
+                        </div>
                     </div>
-                    <div class="ltr:ml-4 rtl:mr-4 flex flex-col flex-1">
-                      <p class="font-extrabold mb-2 text-green-600">{{item.title}}</p>
-                      <p class="text-sm text-justify text-gray-700">{{item.description}} </p> 
+                    <!-- Hover arrow -->
+                    <div class="mt-4 flex items-center text-grean-600 opacity-0 group-hover:opacity-100 transform translate-x-0 group-hover:translate-x-2 transition-all duration-300">
+                        <span class="text-sm font-medium">Learn more</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
                     </div>
                 </li>
             </ul>

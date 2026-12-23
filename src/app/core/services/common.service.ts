@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Inject, Injectable, PLATFORM_ID, Renderer2, RendererFactory2 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { MetaService } from './meta.service';
@@ -12,6 +12,7 @@ export class CommonService {
   constructor(
     private translate: TranslateService,
     @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(DOCUMENT) private document: Document,
     private rendererFactory: RendererFactory2,
     private metaService: MetaService
   ) {
@@ -26,8 +27,8 @@ export class CommonService {
       // Set the direction based on language
       const direction = lang === 'ar' ? 'rtl' : 'ltr';
       const font = lang === 'ar' ? 'arabic-font' : 'english-font';
-      this.renderer.setAttribute(document.body, 'dir', direction);
-      this.renderer.setAttribute(document.body, 'class', font);
+      this.renderer.setAttribute(this.document.body, 'dir', direction);
+      this.renderer.setAttribute(this.document.body, 'class', font);
     }
   }
 
@@ -39,9 +40,11 @@ export class CommonService {
   }
 
   scrollToElement(elementId: string): void {
-    const element = document.getElementById(elementId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (isPlatformBrowser(this.platformId)) {
+      const element = this.document.getElementById(elementId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   }
 }
