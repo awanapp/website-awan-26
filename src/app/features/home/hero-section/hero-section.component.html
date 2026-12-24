@@ -1,67 +1,63 @@
-<section id="home" class="relative bg-[url('/images/bg-cover.jpeg')] bg-cover bg-center bg-no-repeat overflow-hidden">
-    <!-- Animated overlay gradient -->
-    <div class="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-primary-900/80 to-gray-900/90 animate-gradient"></div>
-    
-    <!-- Floating particles -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute w-96 h-96 bg-primary-400/20 rounded-full blur-3xl -top-48 -left-48 animate-blob"></div>
-        <div class="absolute w-96 h-96 bg-grean-400/20 rounded-full blur-3xl -bottom-48 -right-48 animate-blob" style="animation-delay: 2s;"></div>
-        <div class="absolute w-64 h-64 bg-primary-300/10 rounded-full blur-2xl top-1/4 right-1/4 animate-blob" style="animation-delay: 4s;"></div>
-    </div>
-    
-    <!-- Grid pattern overlay -->
-    <div class="absolute inset-0 grid-pattern opacity-20"></div>
+<section id="home" class="hero-section relative overflow-hidden">
+    <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
 
-    <div class="relative container-responsive flex items-center max-h-[640px] md:min-h-min h-screen">
-        <div class="relative z-10 flex flex-col items-start sm:py-56 justify-center w-full rounded-md">
-            <div class="max-w-2xl">
-                <!-- Welcome badge -->
-                <div class="mb-6 inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in-down">
-                    <span class="w-2 h-2 bg-grean-400 rounded-full animate-pulse"></span>
-                    <span class="text-white text-sm font-medium">{{'cover.WELCOME_MESSAGE' | translate}}</span>
+    <div class="container-responsive relative z-10">
+        <div class="hero-main grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24">
+            <div class="hero-copy max-w-2xl">
+                <div class="hero-kicker animate-fade-in-down">
+                    <span class="hero-kicker-dot" aria-hidden="true"></span>
+                    <span>{{ 'cover.HERO_KICKER' | translate }}</span>
                 </div>
 
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight animate-fade-in-up stagger-1" [innerHTML]="('cover.PIONEER_COMPANY_TEXT' | translate)">
-                </h1>
+                <h1 class="hero-title mt-6 animate-fade-in-up stagger-1" [innerHTML]="('cover.PIONEER_COMPANY_TEXT' | translate)"></h1>
 
-                <!-- Subtitle -->
-                <p class="mt-6 text-lg text-gray-200 max-w-xl animate-fade-in-up stagger-2">
+                <p class="hero-description mt-5 animate-fade-in-up stagger-2">
                     {{ 'cover.DESCRIPTION' | translate }}
                 </p>
 
-                <div class="mt-8 flex flex-wrap gap-4 text-left animate-fade-in-up stagger-3">
-                    <a href="javascript:void(0)" (click)="scrollToElement('Contact')"
-                        class="btn-green inline-flex items-center gap-2 group">
-                        <span>{{ 'common.GET_CONSULTING' | translate}}</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                <div class="mt-8 flex flex-wrap items-center gap-3 animate-fade-in-up stagger-3">
+                    <a href="javascript:void(0)" (click)="scrollToElement('Contact')" class="hero-primary group">
+                        <span>{{ 'common.GET_CONSULTING' | translate }}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
                     </a>
+                    <a href="javascript:void(0)" (click)="scrollToElement('Products')" class="hero-secondary">
+                        {{ 'common.MORE_PRODUCTS' | translate }}
+                    </a>
                 </div>
+            </div>
 
-                <!-- Stats row -->
-                <div class="mt-12 flex flex-wrap gap-8 animate-fade-in-up stagger-4">
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-white">{{ 'stats.YEARS_EXPERIENCE.VALUE' | translate }}</div>
-                        <div class="text-sm text-gray-300">{{ 'stats.YEARS_EXPERIENCE.DESCRIPTION' | translate }}</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-white">{{ 'stats.SATISFIED_CLIENTS.VALUE' | translate }}</div>
-                        <div class="text-sm text-gray-300">{{ 'stats.SATISFIED_CLIENTS.DESCRIPTION' | translate }}</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-white">{{ 'stats.IT_PROBLEMS_SOLVED.VALUE' | translate }}</div>
-                        <div class="text-sm text-gray-300">{{ 'stats.IT_PROBLEMS_SOLVED.DESCRIPTION' | translate }}</div>
-                    </div>
+            <div class="hero-visual animate-fade-in-right stagger-2">
+                <div class="hero-image-frame">
+                    <img src="images/ai-knowledge-assistant.png" [alt]="'cover.AI_VISUAL_ALT' | translate" class="hero-image" />
+                </div>
+                <div class="hero-float-card hero-float-card-top" aria-hidden="true">
+                    <span class="hero-float-icon">✦</span>
+                    <span class="hero-float-lines"><i></i><i></i></span>
+                </div>
+                <div class="hero-float-card hero-float-card-bottom" aria-hidden="true">
+                    <span class="hero-status-dot"></span>
+                    <span class="hero-float-lines"><i></i><i></i></span>
+                    <span class="hero-mini-bars"><i></i><i></i><i></i><i></i></span>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div class="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
-            <div class="w-1 h-3 bg-white/80 rounded-full mt-2 animate-pulse"></div>
+        <div class="hero-stats animate-fade-in-up stagger-4">
+            <div class="hero-stat">
+                <span class="hero-stat-value">{{ 'stats.YEARS_EXPERIENCE.VALUE' | translate }}</span>
+                <span class="hero-stat-label">{{ 'stats.YEARS_EXPERIENCE.DESCRIPTION' | translate }}</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">{{ 'stats.SATISFIED_CLIENTS.VALUE' | translate }}</span>
+                <span class="hero-stat-label">{{ 'stats.SATISFIED_CLIENTS.DESCRIPTION' | translate }}</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">{{ 'stats.IT_PROBLEMS_SOLVED.VALUE' | translate }}</span>
+                <span class="hero-stat-label">{{ 'stats.IT_PROBLEMS_SOLVED.DESCRIPTION' | translate }}</span>
+            </div>
         </div>
     </div>
 </section>

@@ -57,6 +57,18 @@ export class OurServicesComponent {
         image: "images/cloud.png",
         bgGrediant:"background: linear-gradient(225deg, #54A0FF 0%, #052C5E 100%);"
       },
+      {
+        title: this.translate.instant('services.AIDevelopment.TITLE'),
+        description: this.translate.instant('services.AIDevelopment.DESCRIPTION'),
+        image: "images/code.png",
+        bgGrediant:"background: linear-gradient(225deg, #8B5CF6 0%, #4C1D95 100%);"
+      },
+      {
+        title: this.translate.instant('services.BusinessAutomation.TITLE'),
+        description: this.translate.instant('services.BusinessAutomation.DESCRIPTION'),
+        image: "images/Rocket.png",
+        bgGrediant:"background: linear-gradient(225deg, #14B8A6 0%, #0F766E 100%);"
+      },
       // {
       //   title: "UX Driven Engineering",
       //   description:"",
